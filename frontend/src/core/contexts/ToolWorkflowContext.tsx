@@ -38,6 +38,8 @@ import {
 import type { ToolPanelMode } from "@app/constants/toolPanel";
 import { usePreferences } from "@app/contexts/PreferencesContext";
 import { useToolRegistry } from "@app/contexts/ToolRegistryContext";
+import { alert } from "@app/components/toast";
+import { isTemporarilyUnavailableTool } from "@app/constants/temporarilyUnavailableTools";
 
 // State interface
 // Types and reducer/state moved to './toolWorkflow/state'
@@ -377,6 +379,17 @@ export function ToolWorkflowProvider({ children }: ToolWorkflowProviderProps) {
   // Workflow actions (compound actions that coordinate multiple state changes)
   const handleToolSelect = useCallback(
     (toolId: ToolId) => {
+      if (isTemporarilyUnavailableTool(toolId)) {
+        alert({
+          alertType: "warning",
+          title: "暂未开放",
+          body: "这个功能入口已保留，后续接通后端处理流程后再开放使用。",
+          expandable: false,
+          durationMs: 2500,
+        });
+        return;
+      }
+
       const availabilityInfo = toolAvailability[toolId];
       const isExplicitlyDisabled = availabilityInfo
         ? availabilityInfo.available === false
