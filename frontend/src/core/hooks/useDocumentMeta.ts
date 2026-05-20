@@ -75,7 +75,7 @@ export const useDocumentMeta = (meta: MetaOptions) => {
     }
 
     // Update OpenGraph tags
-    updateOrCreateProperty("og:site_name", "文档整理台");
+    updateOrCreateProperty("og:site_name", "PDF编辑器");
     updateOrCreateProperty("og:locale", i18n.language.replace("-", "_"));
 
     if (meta.ogTitle) {

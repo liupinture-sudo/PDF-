@@ -116,7 +116,7 @@ const SignatureSettingsInput = ({
             size="xs"
           />
           <Switch
-            label={t("certSign.showLogo", "显示 文档整理台 标志")}
+            label={t("certSign.showLogo", "显示 PDF编辑器 标志")}
             checked={value.showLogo || false}
             onChange={(event) =>
               handleChange("showLogo", event.currentTarget.checked)

@@ -84,7 +84,7 @@ export const useCertSignTooltips = (): TooltipContent => {
           ),
           t(
             "certSign.tooltip.signing.bullet5",
-            "使用服务器证书进行简单的「文档整理台签名」",
+            "使用服务器证书进行简单的「PDF编辑器签名」",
           ),
         ],
       },

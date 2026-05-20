@@ -82,7 +82,7 @@ export const getDisabledLabel = (
   if (disabledReason === "selfHostedOffline") {
     return {
       key: "toolPanel.fullscreen.selfHostedOffline",
-      fallback: "需要您的 文档整理台 服务器（当前离线）：",
+      fallback: "需要您的 PDF编辑器 服务器（当前离线）：",
     };
   }
   if (disabledReason === "missingDependency") {

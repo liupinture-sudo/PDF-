@@ -14,7 +14,7 @@ When editing code, work in the main source folder above. The outer package folde
 
 ## Current Direction
 
-This project is based on Stirling PDF. The goal is to build a Chinese document/PDF/Word organizing website on top of the existing framework, not rewrite it from scratch.
+This project is based on the Stirling PDF framework. The current custom product name is `PDF编辑器`.
 
 Short-term product target:
 
@@ -29,7 +29,7 @@ Short-term product target:
 - The project currently has a local Git repository.
 - Baseline commit: `02cded1 chore: initial project baseline`.
 - MVP tool placeholder commit: `6b414a3 feat: show unavailable notice for MVP tools`.
-- The old outer `03-交接说明` folder was intentionally removed. Use this file as the short Codex handoff note instead.
+- The old outer `03-交接说明` and `02-改动整理包` folders were intentionally removed. Use this file as the short Codex handoff note instead.
 
 ## Recent Custom Changes
 
@@ -37,7 +37,7 @@ Chinese/default UI:
 
 - `frontend/src/core/i18n.ts` defaults the frontend language to `zh-CN`.
 - `frontend/public/locales/zh-CN/translation.toml` was repaired and expanded.
-- `frontend/src/core/pages/HomePage.tsx` has Chinese app description fallback text.
+- Visible Chinese branding is now `PDF编辑器`.
 
 MVP tool behavior:
 
@@ -65,6 +65,7 @@ npm.cmd exec -- vitest run src/core/constants/temporarilyUnavailableTools.test.t
 ## Notes For Future Work
 
 - Do not remove the full Stirling framework yet. The user wants to keep it as the base.
+- Keep original license/copyright files unless the user explicitly asks and legal requirements are reviewed.
 - Do not fully delete non-MVP tools unless explicitly requested.
 - For now, keep the selected MVP tools visible and show `暂未开放` on click.
 - Real upload/process/download requires the backend. The Vite frontend alone cannot process PDFs.

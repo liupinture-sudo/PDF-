@@ -55,10 +55,10 @@ const EmptyFilesState: React.FC = () => {
           </Text>
         </Stack>
 
-        {/* 文档整理台 Logo */}
+        {/* PDF编辑器 Logo */}
         <Group gap="xs" align="center">
           <Wordmark
-            alt="文档整理台"
+            alt="PDF编辑器"
             muted
             style={{ height: "2.2rem", width: "auto" }}
           />

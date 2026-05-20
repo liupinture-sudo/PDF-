@@ -163,7 +163,7 @@ const ValidateSignatureReportView: React.FC<
               <Text size="xs" c="dimmed">
                 {t(
                   "validateSignature.report.footer",
-                  "由 文档整理台 验证",
+                  "由 PDF编辑器 验证",
                 )}
               </Text>
               <Text size="xs" c="dimmed">

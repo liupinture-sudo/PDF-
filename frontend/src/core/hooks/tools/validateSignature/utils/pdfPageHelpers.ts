@@ -57,7 +57,7 @@ export const startReportPage = ({
   });
 
   page.drawText(
-    t("validateSignature.report.footer", "由 文档整理台 验证"),
+    t("validateSignature.report.footer", "由 PDF编辑器 验证"),
     {
       x: marginX,
       y: marginY / 2,

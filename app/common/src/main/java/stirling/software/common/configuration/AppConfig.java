@@ -71,7 +71,7 @@ public class AppConfig {
 
     @Bean(name = "appName")
     public String appName() {
-        return "文档整理台";
+        return "PDF编辑器";
     }
 
     @Bean(name = "appVersion")
@@ -105,7 +105,7 @@ public class AppConfig {
     @Bean(name = "navBarText")
     public String navBarText() {
         String navBar = applicationProperties.getUi().getAppNameNavbar();
-        return (navBar != null && !navBar.isBlank()) ? navBar : "文档整理台";
+        return (navBar != null && !navBar.isBlank()) ? navBar : "PDF编辑器";
     }
 
     @Bean(name = "enableAlphaFunctionality")
@@ -202,7 +202,7 @@ public class AppConfig {
 
     @Bean(name = "StirlingPDFLabel")
     public String stirlingPDFLabel() {
-        return "文档整理台" + " v" + appVersion();
+        return "PDF编辑器" + " v" + appVersion();
     }
 
     @Bean(name = "UUID")

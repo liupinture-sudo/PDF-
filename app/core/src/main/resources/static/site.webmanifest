@@ -1,6 +1,6 @@
 {
-    "name": "Stirling-PDF",
-    "short_name": "Stirling-PDF",
+    "name": "PDF编辑器",
+    "short_name": "PDF编辑器",
     "icons": [
       {
         "src": "/android-chrome-192x192.png",

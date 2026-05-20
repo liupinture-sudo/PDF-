@@ -110,7 +110,7 @@ export default function HomePage() {
       (v) => v.workbenchId === navigationState.workbench,
     )?.hideToolPanel ?? false;
 
-  const brandAltText = t("home.mobile.brandAlt", "文档整理台 logo");
+  const brandAltText = t("home.mobile.brandAlt", "PDF编辑器 logo");
 
   const handleSelectMobileView = useCallback((view: MobileView) => {
     setActiveMobileView(view);
@@ -205,7 +205,7 @@ export default function HomePage() {
   const baseUrl = useBaseUrl();
 
   // Update document meta when tool changes
-  const appName = config?.appNameNavbar || "文档整理台";
+  const appName = config?.appNameNavbar || "PDF编辑器";
   useDocumentMeta({
     title: selectedTool ? `${selectedTool.name} - ${appName}` : appName,
     description:

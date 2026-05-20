@@ -94,10 +94,10 @@ const AddFileCard = ({
 
         {/* Main content area */}
         <div className={styles.addFileContent}>
-          {/* 文档整理台 Branding */}
+          {/* PDF编辑器 Branding */}
           <Group gap="xs" align="center">
             <Wordmark
-              alt="文档整理台"
+              alt="PDF编辑器"
               muted
               style={{ height: "2.2rem", width: "auto" }}
             />

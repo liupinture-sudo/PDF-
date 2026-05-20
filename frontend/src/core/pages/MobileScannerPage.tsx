@@ -980,10 +980,10 @@ export default function MobileScannerPage() {
       >
         <Group gap="sm" align="center">
           <LogoIcon
-            alt={t("home.mobile.brandAlt", "文档整理台标志")}
+            alt={t("home.mobile.brandAlt", "PDF编辑器标志")}
             style={{ height: "32px", width: "32px" }}
           />
-          <Wordmark alt="文档整理台" style={{ height: "24px" }} />
+          <Wordmark alt="PDF编辑器" style={{ height: "24px" }} />
         </Group>
       </Box>
 
