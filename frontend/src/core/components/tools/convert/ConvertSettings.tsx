@@ -10,7 +10,12 @@ import {
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useTranslation } from "react-i18next";
 import { useMultipleEndpointsEnabled } from "@app/hooks/useEndpointConfig";
-import { isImageFormat, isWebFormat } from "@app/utils/convertUtils";
+import {
+  filterMvpConversionFromOptions,
+  filterMvpConversionToOptions,
+  isImageFormat,
+  isWebFormat,
+} from "@app/utils/convertUtils";
 import { getConversionEndpoints } from "@app/data/toolsTaxonomy";
 import { useFileSelection } from "@app/contexts/FileContext";
 import { useFileState } from "@app/contexts/FileContext";
@@ -100,9 +105,13 @@ const ConvertSettings = ({
 
   // Enhanced FROM options with endpoint availability
   const enhancedFromOptions = useMemo(() => {
-    const baseOptions = FROM_FORMAT_OPTIONS.map((option) => {
+    const mvpFromOptions = filterMvpConversionFromOptions(FROM_FORMAT_OPTIONS);
+    const baseOptions = mvpFromOptions.map((option) => {
       // Check if this source format has any available conversions
-      const availableConversions = getAvailableToExtensions(option.value) || [];
+      const availableConversions = filterMvpConversionToOptions(
+        option.value,
+        getAvailableToExtensions(option.value) || [],
+      );
       const hasAvailableConversions = availableConversions.some(
         (targetOption) =>
           isConversionAvailable(option.value, targetOption.value),
@@ -149,8 +158,10 @@ const ConvertSettings = ({
   const enhancedToOptions = useMemo(() => {
     if (!parameters.fromExtension) return [];
 
-    const availableOptions =
-      getAvailableToExtensions(parameters.fromExtension) || [];
+    const availableOptions = filterMvpConversionToOptions(
+      parameters.fromExtension,
+      getAvailableToExtensions(parameters.fromExtension) || [],
+    );
     const enhanced = availableOptions.map((option) => {
       const enabled = isConversionAvailable(
         parameters.fromExtension,
@@ -230,7 +241,10 @@ const ConvertSettings = ({
   };
 
   const setAutoTargetExtension = (fromExtension: string) => {
-    const availableToOptions = getAvailableToExtensions(fromExtension);
+    const availableToOptions = filterMvpConversionToOptions(
+      fromExtension,
+      getAvailableToExtensions(fromExtension),
+    );
     const autoTarget =
       availableToOptions.length === 1 ? availableToOptions[0].value : "";
     onParameterChange("toExtension", autoTarget);
@@ -384,7 +398,8 @@ const ConvertSettings = ({
       )}
 
       {/* Color options for image to PDF conversion */}
-      {(isImageFormat(parameters.fromExtension) &&
+      {((isImageFormat(parameters.fromExtension) ||
+        parameters.fromExtension === "image") &&
         parameters.toExtension === "pdf") ||
       (parameters.isSmartDetection &&
         parameters.smartDetectionType === "images") ? (

@@ -68,6 +68,48 @@ export const isSvgFormat = (extension: string): boolean => {
   return extension.toLowerCase() === "svg";
 };
 
+type FormatOption = {
+  value: string;
+  label: string;
+  group: string;
+};
+
+export const MVP_CONVERT_SOURCE_FORMATS = [
+  "image",
+  "pdf",
+  "jpg",
+  "jpeg",
+  "png",
+  "gif",
+  "bmp",
+  "tiff",
+  "webp",
+] as const;
+
+const MVP_CONVERT_SOURCE_FORMAT_SET = new Set<string>(
+  MVP_CONVERT_SOURCE_FORMATS,
+);
+
+export const filterMvpConversionFromOptions = <T extends FormatOption>(
+  options: T[],
+): T[] =>
+  options.filter((option) => MVP_CONVERT_SOURCE_FORMAT_SET.has(option.value));
+
+export const filterMvpConversionToOptions = <T extends FormatOption>(
+  fromExtension: string,
+  options: T[],
+): T[] => {
+  if (fromExtension === "pdf") {
+    return options.filter((option) => isImageFormat(option.value));
+  }
+
+  if (fromExtension === "image" || isImageFormat(fromExtension)) {
+    return options.filter((option) => option.value === "pdf");
+  }
+
+  return [];
+};
+
 /**
  * Checks if the given extension is a web format
  */

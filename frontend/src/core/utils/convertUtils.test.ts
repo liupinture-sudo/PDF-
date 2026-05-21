@@ -4,6 +4,8 @@
 
 import { describe, test, expect } from "vitest";
 import {
+  filterMvpConversionFromOptions,
+  filterMvpConversionToOptions,
   getEndpointName,
   getEndpointUrl,
   isConversionSupported,
@@ -303,6 +305,45 @@ describe("convertUtils", () => {
       expect(isImageFormat("WEBP")).toBe(true);
       expect(isImageFormat("tIFf")).toBe(true);
       expect(isImageFormat("bMp")).toBe(true);
+    });
+  });
+
+  describe("MVP conversion filters", () => {
+    const options = [
+      { value: "any", label: "Any", group: "Multiple Files" },
+      { value: "pdf", label: "PDF", group: "Document" },
+      { value: "image", label: "Images", group: "Multiple Files" },
+      { value: "png", label: "PNG", group: "Image" },
+      { value: "jpg", label: "JPG", group: "Image" },
+      { value: "svg", label: "SVG", group: "Image" },
+      { value: "docx", label: "DOCX", group: "Document" },
+      { value: "html", label: "HTML", group: "Web" },
+      { value: "epub", label: "EPUB", group: "Ebook" },
+    ];
+
+    test("limits source formats to PDF and tested image formats", () => {
+      expect(
+        filterMvpConversionFromOptions(options).map((o) => o.value),
+      ).toEqual(["pdf", "image", "png", "jpg"]);
+    });
+
+    test("limits PDF targets to image formats", () => {
+      expect(
+        filterMvpConversionToOptions("pdf", options).map((o) => o.value),
+      ).toEqual(["png", "jpg"]);
+    });
+
+    test("limits image targets to PDF", () => {
+      expect(
+        filterMvpConversionToOptions("image", options).map((o) => o.value),
+      ).toEqual(["pdf"]);
+      expect(
+        filterMvpConversionToOptions("png", options).map((o) => o.value),
+      ).toEqual(["pdf"]);
+    });
+
+    test("hides unsupported source targets", () => {
+      expect(filterMvpConversionToOptions("docx", options)).toEqual([]);
     });
   });
 
